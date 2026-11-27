@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Register your business | Local Booster</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&display=swap"><link rel="stylesheet" href="style.css"></head><body><header class="nav"><div class="wrap"><a class="logo" href="index.html">Local Booster</a><nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="directory.html">Browse</a></li><li><a href="deals.html">Deals</a></li><li><a href="register.html" aria-current="page">Register</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav></div></header><main><section><div class="wrap"><h1 style="font-size:2rem">Register your business</h1><p class="sub">Listing is free. We review every shop before it appears.</p>
+<form class="form" id="f" novalidate>
+<label>Business name<input name="name" required><span class="err"></span></label>
+<label>Category<select name="cat" required><option value="">Choose one</option><option>Food</option><option>Repair</option><option>Gifts</option></select><span class="err"></span></label>
+<label>District<select name="district" required><option value="">Choose one</option><option>Taoyuan</option><option>Zhongli</option><option>Pingzhen</option></select><span class="err"></span></label>
+<label>Contact email<input name="email" type="email" required><span class="err"></span></label>
+<label>What do you offer?<textarea name="desc" rows="4" required minlength="20"></textarea><span class="err"></span></label>
+<button class="btn" type="submit">Register business</button></form>
+<div class="ok" id="ok" hidden role="status"><strong>Thanks, your business is registered.</strong><br>We will email you after review.</div></div></section></main><footer><div class="wrap">Local Booster, a student project for SDG 8: Decent Work and Economic Growth.</div></footer><script>
+const f=document.getElementById('f');
+f.addEventListener('submit',e=>{e.preventDefault();let good=true;
+ f.querySelectorAll('input,select,textarea').forEach(el=>{const m=el.parentElement.querySelector('.err');
+  let msg='';if(!el.value.trim())msg='Fill in this field.';else if(!el.checkValidity())msg=el.type==='email'?'Enter a valid email, like name@example.com.':'Write at least 20 characters.';
+  m.textContent=msg;if(msg)good=false});
+ if(!good)return;
+ try{const l=JSON.parse(localStorage.getItem('shops')||'[]');l.push(Object.fromEntries(new FormData(f)));localStorage.setItem('shops',JSON.stringify(l))}catch(x){}
+ f.hidden=true;document.getElementById('ok').hidden=false});
+</script></body></html>

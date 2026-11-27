@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Shop | Local Booster</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&display=swap"><link rel="stylesheet" href="style.css"></head><body><header class="nav"><div class="wrap"><a class="logo" href="index.html">Local Booster</a><nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="directory.html">Browse</a></li><li><a href="deals.html">Deals</a></li><li><a href="register.html">Register</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav></div></header><main><section><div class="wrap"><p><a href="directory.html">Back to all shops</a></p>
+<div id="s"></div></div></section></main><footer><div class="wrap">Local Booster, a student project for SDG 8: Decent Work and Economic Growth.</div></footer><script>
+const D={"Aunt Mei's Scallion Pancakes":["Food","Zhongli","4.8","6am to 1pm, closed Monday","12 Zhongshan Rd","#ffd479",["Scallion pancake","Egg pancake"],["Buy 2 pancakes, get 1 free"],["Crispy and fresh every morning."]],
+"Lin Bike Repair":["Repair","Taoyuan","4.6","9am to 7pm daily","88 Minzu Rd","#a8d8c8",["Tire repair","Full tune-up"],["Free tire check"],["Fast and fairly priced."]],
+"Paper and Pine":["Gifts","Zhongli","4.4","10am to 8pm daily","5 Chengde Rd","#cfd8f0",["Notebooks","Handmade cards"],[],["Lovely handmade cards."]],
+"Leaf Tea House":["Food","Pingzhen","4.9","11am to 9pm, closed Tuesday","30 Pingnan Rd","#bfe3a6",["Oolong tea","Tea gift box"],["Free tea sample with any bag"],["Best oolong in town."]],
+"Chen Tailoring":["Repair","Taoyuan","4.5","10am to 6pm, closed Sunday","21 Zhongzheng Rd","#f2c4b8",["Hemming","Suit alterations"],[],["Perfect fit, quick turnaround."]],
+"Green Thumb Plants":["Gifts","Pingzhen","4.7","9am to 6pm daily","77 Jhongshan E Rd","#9fd6b9",["Succulents","Potted herbs"],["10% off your first pot"],["Healthy plants, helpful owner."]]};
+const name=new URLSearchParams(location.search).get('name'),s=D[name],root=document.getElementById('s');
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+if(!s){root.innerHTML='<p class="empty">Shop not found. <a href="directory.html">Browse all shops</a>.</p>'}else{
+ document.title=name+' | Local Booster';
+ const li=a=>a.length?'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>Nothing here yet.</p>';
+ const reviews=[...s[8]];
+ root.innerHTML=`<div class="banner" style="background:${s[5]}">${esc(name[0])}</div><h1 style="font-size:2rem">${esc(name)}</h1>
+ <p class="meta">${s[0]}, ${s[1]}. ${s[2]} stars. ${s[3]}. ${s[4]}.</p>
+ <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="0">Products</button><button role="tab" aria-selected="false" data-t="1">Deals</button><button role="tab" aria-selected="false" data-t="2">Reviews</button></div>
+ <div class="panel" id="p"></div>
+ <form class="form" id="r" style="margin-top:18px" hidden><label>Write a review<textarea rows="3" required></textarea></label><button class="btn" type="submit">Post review</button></form>`;
+ const p=document.getElementById('p'),r=document.getElementById('r');
+ function show(t){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==t));
+  p.innerHTML=t==0?li(s[6]):t==1?li(s[7]):li(reviews);r.hidden=t!=2}
+ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.t));show(0);
+ r.addEventListener('submit',e=>{e.preventDefault();const v=r.querySelector('textarea');if(v.value.trim()){reviews.push(v.value.trim());v.value='';show(2)}});
+}
+</script></body></html>

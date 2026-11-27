@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Browse shops | Local Booster</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&display=swap"><link rel="stylesheet" href="style.css"></head><body><header class="nav"><div class="wrap"><a class="logo" href="index.html">Local Booster</a><nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="directory.html" aria-current="page">Browse</a></li><li><a href="deals.html">Deals</a></li><li><a href="register.html">Register</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav></div></header><main><section><div class="wrap">
+<h1 style="font-size:2rem">Browse shops</h1><p class="sub">Search, filter, and sort to find a shop near you.</p>
+<div class="filters">
+<input id="q" type="search" placeholder="Search by shop name" aria-label="Search by shop name">
+<select id="cat" aria-label="Category"><option value="">All categories</option><option>Food</option><option>Repair</option><option>Gifts</option></select>
+<select id="dist" aria-label="District"><option value="">All districts</option><option>Taoyuan</option><option>Zhongli</option><option>Pingzhen</option></select>
+<select id="sort" aria-label="Sort"><option value="rating">Top rated</option><option value="name">Name A to Z</option></select>
+</div>
+<p id="count" class="sub" aria-live="polite"></p>
+<div class="grid" id="list"><article class="card" data-name="Aunt Mei's Scallion Pancakes" data-cat="Food" data-district="Zhongli" data-rating="4.8"><div class="thumb" style="background:#ffd479">A</div><div class="body"><h3><a href="shop.html?name=Aunt%20Mei%27s%20Scallion%20Pancakes">Aunt Mei's Scallion Pancakes</a></h3><p class="meta">Food, Zhongli</p><span class="stars">4.8 stars</span></div></article><article class="card" data-name="Lin Bike Repair" data-cat="Repair" data-district="Taoyuan" data-rating="4.6"><div class="thumb" style="background:#a8d8c8">L</div><div class="body"><h3><a href="shop.html?name=Lin%20Bike%20Repair">Lin Bike Repair</a></h3><p class="meta">Repair, Taoyuan</p><span class="stars">4.6 stars</span></div></article><article class="card" data-name="Paper and Pine" data-cat="Gifts" data-district="Zhongli" data-rating="4.4"><div class="thumb" style="background:#cfd8f0">P</div><div class="body"><h3><a href="shop.html?name=Paper%20and%20Pine">Paper and Pine</a></h3><p class="meta">Gifts, Zhongli</p><span class="stars">4.4 stars</span></div></article><article class="card" data-name="Leaf Tea House" data-cat="Food" data-district="Pingzhen" data-rating="4.9"><div class="thumb" style="background:#bfe3a6">L</div><div class="body"><h3><a href="shop.html?name=Leaf%20Tea%20House">Leaf Tea House</a></h3><p class="meta">Food, Pingzhen</p><span class="stars">4.9 stars</span></div></article><article class="card" data-name="Chen Tailoring" data-cat="Repair" data-district="Taoyuan" data-rating="4.5"><div class="thumb" style="background:#f2c4b8">C</div><div class="body"><h3><a href="shop.html?name=Chen%20Tailoring">Chen Tailoring</a></h3><p class="meta">Repair, Taoyuan</p><span class="stars">4.5 stars</span></div></article><article class="card" data-name="Green Thumb Plants" data-cat="Gifts" data-district="Pingzhen" data-rating="4.7"><div class="thumb" style="background:#9fd6b9">G</div><div class="body"><h3><a href="shop.html?name=Green%20Thumb%20Plants">Green Thumb Plants</a></h3><p class="meta">Gifts, Pingzhen</p><span class="stars">4.7 stars</span></div></article></div>
+<p id="none" class="empty" hidden>No shops match. Clear a filter or try another word.</p>
+</div></section></main><footer><div class="wrap">Local Booster, a student project for SDG 8: Decent Work and Economic Growth.</div></footer><script>
+const cards=[...document.querySelectorAll('#list .card')],list=document.getElementById('list'),
+q=document.getElementById('q'),cat=document.getElementById('cat'),dist=document.getElementById('dist'),sort=document.getElementById('sort');
+q.value=new URLSearchParams(location.search).get('q')||'';
+function render(){
+ const t=q.value.trim().toLowerCase();
+ const shown=cards.filter(c=>{
+  const d=c.dataset,hit=!t||(d.name+' '+d.cat+' '+d.district).toLowerCase().includes(t);
+  const ok=hit&&(!cat.value||d.cat===cat.value)&&(!dist.value||d.district===dist.value);
+  c.hidden=!ok;return ok});
+ shown.sort((a,b)=>sort.value==='name'?a.dataset.name.localeCompare(b.dataset.name):b.dataset.rating-a.dataset.rating).forEach(c=>list.appendChild(c));
+ document.getElementById('count').textContent=shown.length+' shop'+(shown.length===1?'':'s')+' found';
+ document.getElementById('none').hidden=shown.length>0;
+}
+[q,cat,dist,sort].forEach(e=>e.addEventListener('input',render));render();
+</script></body></html>
